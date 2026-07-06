@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create User — Access Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <strong>AccessHub</strong>
+          <span>Identity &amp; Permissions</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="#" class="nav-item">Dashboard</a>
+        <a href="#" class="nav-item active">Users</a>
+        <a href="#" class="nav-item">Departments</a>
+        <a href="#" class="nav-item">Roles</a>
+        <a href="#" class="nav-item">Audit Log</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="env-badge">Production</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div class="breadcrumb" aria-label="Breadcrumb">
+          <a href="#">Users</a>
+          <span aria-hidden="true">/</span>
+          <span>Create</span>
+        </div>
+        <div class="page-header-row">
+          <div>
+            <h1>Create User</h1>
+            <p class="page-subtitle">Define profile details and control which components, tabs, and action buttons the user can access.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-ghost" id="btn-preview">Preview</button>
+            <button type="button" class="btn btn-secondary" id="btn-reset">Reset</button>
+            <button type="submit" form="user-form" class="btn btn-primary" id="btn-save">Save User</button>
+          </div>
+        </div>
+      </header>
+
+      <form id="user-form" class="form-layout" novalidate>
+        <!-- General Details -->
+        <section class="panel" aria-labelledby="general-heading">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="step-badge">1</span>
+              <div>
+                <h2 id="general-heading">General Details</h2>
+                <p>Basic identity and account settings for the new user.</p>
+              </div>
+            </div>
+            <span class="panel-status" id="general-status">Incomplete</span>
+          </div>
+
+          <div class="panel-body grid-2">
+            <div class="field">
+              <label for="firstName">First name <span class="required">*</span></label>
+              <input type="text" id="firstName" name="firstName" placeholder="e.g. Alex" required autocomplete="given-name" />
+            </div>
+            <div class="field">
+              <label for="lastName">Last name <span class="required">*</span></label>
+              <input type="text" id="lastName" name="lastName" placeholder="e.g. Morgan" required autocomplete="family-name" />
+            </div>
+            <div class="field">
+              <label for="email">Work email <span class="required">*</span></label>
+              <input type="email" id="email" name="email" placeholder="alex.morgan@company.com" required autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="username">Username <span class="required">*</span></label>
+              <input type="text" id="username" name="username" placeholder="alex.morgan" required autocomplete="username" />
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="employeeId">Employee ID</label>
+              <input type="text" id="employeeId" name="employeeId" placeholder="EMP-20481" />
+            </div>
+            <div class="field">
+              <label for="status">Account status</label>
+              <select id="status" name="status">
+                <option value="active" selected>Active</option>
+                <option value="pending">Pending activation</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="timezone">Timezone</label>
+              <select id="timezone" name="timezone">
+                <option value="UTC">UTC</option>
+                <option value="America/New_York">Eastern (US)</option>
+                <option value="America/Chicago">Central (US)</option>
+                <option value="America/Los_Angeles">Pacific (US)</option>
+                <option value="Asia/Kolkata" selected>India (IST)</option>
+                <option value="Europe/London">London</option>
+              </select>
+            </div>
+            <div class="field span-2">
+              <label for="notes">Internal notes</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Optional context for admins — onboarding, manager, etc."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Department & Role Assignments -->
+        <section class="panel" aria-labelledby="access-heading">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="step-badge">2</span>
+              <div>
+                <h2 id="access-heading">Departments, Roles &amp; Permissions</h2>
+                <p>Assign departments and roles. Restrict visible tabs and action buttons per component.</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-add-department">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Add Department
+            </button>
+          </div>
+
+          <div class="panel-body">
+            <div id="departments-container" class="departments-list" role="list"></div>
+            <div id="empty-departments" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M10 8V6a2 2 0 012-2h8a2 2 0 012 2v2" stroke="currentColor" stroke-width="1.5"/><path d="M4 14h24" stroke="currentColor" stroke-width="1.5"/></svg>
+              </div>
+              <h3>No departments assigned</h3>
+              <p>Add at least one department to configure roles, tabs, and action buttons for this user.</p>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-first-dept">Add first department</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Form footer -->
+        <footer class="form-footer">
+          <div class="form-footer-meta">
+            <span id="summary-line">0 departments · 0 roles · 0 components</span>
+          </div>
+          <div class="form-footer-actions">
+            <button type="button" class="btn btn-ghost" id="btn-cancel">Cancel</button>
+            <button type="button" class="btn btn-secondary" id="btn-draft">Save as draft</button>
+            <button type="submit" class="btn btn-primary">Create User</button>
+          </div>
+        </footer>
+      </form>
+    </main>
+  </div>
+
+  <!-- Preview Modal -->
+  <dialog id="preview-modal" class="modal">
+    <div class="modal-header">
+      <h2>Permission Preview</h2>
+      <button type="button" class="btn-icon" id="close-preview" aria-label="Close preview">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="preview-content"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="close-preview-btn">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Department card template -->
+  <template id="department-template">
+    <article class="dept-card" role="listitem" data-dept-id="">
+      <header class="dept-card-header">
+        <button type="button" class="dept-toggle" aria-expanded="true" aria-label="Collapse department">
+          <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="dept-select-wrap">
+          <label class="sr-only">Department</label>
+          <select class="dept-select" required>
+            <option value="">Select department…</option>
+          </select>
+        </div>
+        <div class="dept-card-actions">
+          <button type="button" class="btn btn-ghost btn-xs btn-duplicate-dept" title="Duplicate department block">Duplicate</button>
+          <button type="button" class="btn btn-ghost btn-xs btn-danger-text btn-remove-dept" title="Remove department">Remove</button>
+        </div>
+      </header>
+
+      <div class="dept-card-body">
+        <div class="roles-section">
+          <div class="subsection-header">
+            <h3>Roles in this department</h3>
+            <p>Select one or more roles. Tab and button access below applies within this department.</p>
+          </div>
+          <div class="roles-chips" role="group" aria-label="Roles"></div>
+          <button type="button" class="btn btn-outline btn-xs btn-add-role">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Add role
+          </button>
+        </div>
+
+        <div class="permissions-section">
+          <div class="subsection-header">
+            <h3>Components — tabs &amp; actions</h3>
+            <div class="perm-toolbar">
+              <button type="button" class="btn btn-ghost btn-xs btn-select-all-tabs">All tabs</button>
+              <button type="button" class="btn btn-ghost btn-xs btn-select-all-actions">All actions</button>
+              <button type="button" class="btn btn-ghost btn-xs btn-clear-access">Clear all</button>
+            </div>
+          </div>
+          <div class="permission-tree"></div>
+        </div>
+      </div>
+    </article>
+  </template>
+`
+  <script src="app.js"></script>
+</body>
+</html>
